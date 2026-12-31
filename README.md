@@ -6,6 +6,8 @@ A Hugo theme for a personal blog in olive green windows from 2003: hard edges, c
 
 It is a layer on top of [Apprehension](https://github.com/koenemans/apprehension), which provides the semantic HTML. Steam Green adds a stylesheet, two font files and colors for code. There is no JavaScript.
 
+See the [example site](https://koenemans.github.io/hugo-steam-green/).
+
 This is a fan-made style. It is not affiliated with Valve or Steam.
 
 Requires [Hugo](https://gohugo.io/installation/) 0.160 or later.
