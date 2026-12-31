@@ -1,0 +1,6 @@
+name = 'Steam Green (2003)'
+license = 'MIT'
+description = 'A Hugo blog theme in olive green windows from 2003, built on Apprehension.'
+tags = ['blog', 'dark', 'retro', 'accessibility']
+features = ['no javascript', 'syntax highlighting', 'responsive']
+min_version = '0.160.0'

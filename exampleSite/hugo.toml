@@ -1,0 +1,32 @@
+baseURL = 'https://example.org/'
+title = 'Example blog'
+locale = 'en-US'
+defaultContentLanguage = 'en'
+theme = ['hugo-steam-green', 'apprehension']
+
+[taxonomies]
+  tag = 'tags'
+
+[[menus.main]]
+  name = 'Posts'
+  pageRef = '/posts'
+  weight = 10
+
+[[menus.main]]
+  name = 'Tags'
+  pageRef = '/tags'
+  weight = 20
+
+[[menus.footer]]
+  name = 'All pages'
+  pageRef = '/all-pages'
+
+# The content of Apprehension's example site, with the pages in `content` on top.
+# Both themes must be next to each other in the same folder.
+[[module.mounts]]
+  source = 'content'
+  target = 'content'
+
+[[module.mounts]]
+  source = '../../apprehension/exampleSite/content'
+  target = 'content'

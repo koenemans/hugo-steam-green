@@ -1,0 +1,12 @@
+{{- /*
+  The same HTML as Apprehension, plus classes for the colors of the code.
+  Line numbers never come in a table, because a screen reader would read it as data.
+*/ -}}
+{{- $class := "" -}}
+{{- with .Type }}{{ $class = printf "language-%s" . }}{{ end -}}
+{{- if and .Type (transform.CanHighlight .Type) -}}
+  {{- $code := transform.HighlightCodeBlock . (dict "noClasses" false "lineNumbersInTable" false) -}}
+<pre class="chroma"><code class="{{ $class }}">{{ $code.Inner }}</code></pre>
+{{- else -}}
+<pre><code{{ with $class }} class="{{ . }}"{{ end }}>{{ .Inner }}</code></pre>
+{{- end -}}

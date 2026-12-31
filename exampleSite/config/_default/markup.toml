@@ -1,0 +1,10 @@
+# Hugo does not take these settings from the theme.
+[goldmark.parser]
+  wrapStandAloneImageWithinParagraph = false
+
+[goldmark.extensions]
+  taskList = false
+
+# Makes links such as /posts/ work when the site is in a subfolder, as on GitHub Pages.
+[goldmark.renderHooks.link]
+  useEmbedded = 'always'

@@ -1,0 +1,99 @@
+name: Test and publish
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  HUGO_VERSION: 0.173.2
+  HUGO_SHA256: 39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02
+  VNU_VERSION: 26.12.22
+  TZ: Europe/Amsterdam
+
+jobs:
+  test:
+    name: Test
+    runs-on: ubuntu-latest
+    steps:
+      - &checkout-theme
+        uses: actions/checkout@v7
+        with:
+          path: hugo-steam-green
+
+      - &checkout-apprehension
+        name: Get Apprehension
+        uses: actions/checkout@v7
+        with:
+          repository: koenemans/apprehension
+          path: apprehension
+
+      - &install-hugo
+        name: Install Hugo
+        run: |
+          file="hugo_${HUGO_VERSION}_linux-amd64.tar.gz"
+          curl -sfL --output-dir "$RUNNER_TEMP" -O "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/${file}"
+          echo "${HUGO_SHA256}  ${RUNNER_TEMP}/${file}" | sha256sum --check
+          mkdir "$RUNNER_TEMP/hugo"
+          tar -C "$RUNNER_TEMP/hugo" -xf "$RUNNER_TEMP/$file"
+          echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
+
+      - name: Install the Nu HTML Checker
+        run: npm install --prefix "$RUNNER_TEMP/vnu" "vnu-jar@${VNU_VERSION}"
+
+      - name: Check the example site and the test site
+        run: VNU_JAR="$RUNNER_TEMP/vnu/node_modules/vnu-jar/build/dist/vnu.jar" hugo-steam-green/tests/test.sh
+
+  build:
+    name: Build the example site
+    needs: test
+    # GitHub Pages needs a public repository on a free account.
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request' && !github.event.repository.private
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: read
+    steps:
+      - *checkout-theme
+
+      - *checkout-apprehension
+
+      - *install-hugo
+
+      - name: Get the GitHub Pages address
+        id: pages
+        uses: actions/configure-pages@v6
+
+      - name: Build
+        env:
+          BASE_URL: ${{ steps.pages.outputs.base_url }}/
+        run: |
+          hugo build --source hugo-steam-green/exampleSite --themesDir "$GITHUB_WORKSPACE" \
+            --destination "$RUNNER_TEMP/public" --baseURL "$BASE_URL" --panicOnWarning
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: ${{ runner.temp }}/public
+
+  deploy:
+    name: Publish
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5

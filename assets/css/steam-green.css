@@ -1,0 +1,141 @@
+/* Steam Green (2003) for Apprehension.
+   Selects elements instead of classes, because Apprehension has no classes.
+   Fan-made style, not affiliated with Valve or Steam. */
+@font-face { font-family: "DejaVu Sans Condensed"; src: url("../fonts/DejaVuSansCondensed.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "DejaVu Sans Condensed"; src: url("../fonts/DejaVuSansCondensed-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: dark;
+  --page: #282e22; --surface: #4c5844; --surface-inset: #3e4637; --surface-raised: #5a6a50;
+  --edge-light: #889180; --edge-dark: #282e22;
+  --text-bright: #fff; --text: #d8ded3; --text-soft: #c9d1c1; --text-dim: #a0aa95;
+  --maize: #c4b550; --maize-bright: #e2d372; --selection: #958831; --selection-deep: #6f6524;
+  --online-text: #a9d6ff; --danger-text: #ffbcab;
+  --space-1: 3px; --space-2: 6px; --space-3: 10px; --space-4: 16px; --space-5: 24px; --space-6: 40px;
+  --bevel-raised: inset 1px 1px 0 var(--edge-light), inset -1px -1px 0 var(--edge-dark);
+  --bevel-inset: inset 1px 1px 0 var(--edge-dark), inset -1px -1px 0 var(--edge-light);
+  --font-ui: Tahoma, "DejaVu Sans Condensed", Verdana, Geneva, sans-serif;
+  --font-mono: "Lucida Console", Consolas, "DejaVu Sans Mono", Menlo, monospace;
+}
+
+/* Page. Sizes in rem, so the reader's own font size still counts. */
+*, ::before, ::after { box-sizing: border-box; }
+html { background: var(--page); scrollbar-color: var(--edge-light) var(--surface-raised); -webkit-text-size-adjust: 100%; }
+body { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--space-4); max-width: 760px; margin: 0 auto; padding: var(--space-5) var(--space-4) var(--space-6); color: var(--text); font: 400 .8125rem/1.4 var(--font-ui); overflow-wrap: break-word; }
+::selection { background: var(--selection-deep); color: var(--text-bright); }
+a { color: var(--text-bright); text-underline-offset: 2px; }
+a:hover { color: var(--maize-bright); }
+:focus-visible { outline: 2px solid var(--maize); outline-offset: 2px; }
+hr { height: 2px; border: 0; background: linear-gradient(var(--edge-dark) 50%, var(--edge-light) 50%); }
+h1, h2, h3, h4, h5, h6 { margin: 0; color: var(--maize-bright); font: 700 .875rem/1.4 var(--font-ui); text-wrap: balance; }
+h2 { font-size: 1.0625rem; }
+
+/* Skip link: visible on focus only */
+body > a:first-child { position: absolute; top: 0; left: 0; z-index: 1; padding: var(--space-2) var(--space-3); background: var(--surface); }
+body > a:first-child:not(:focus) { clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; white-space: nowrap; padding: 0; }
+
+/* Windows: header, main and footer */
+body > :is(header, main, footer) { min-width: 0; padding: var(--space-3); background: var(--surface); box-shadow: var(--bevel-raised); }
+
+/* Title bar with the yellow block: site title and page title */
+body > header > p, main > h1 {
+  margin: 0; padding: 0 0 0 22px; color: var(--text-bright);
+  background:
+    linear-gradient(var(--maize), var(--maize)) 1px calc(50% - 2px) / 10px 10px no-repeat,
+    linear-gradient(var(--selection), var(--selection)) 1px 50% / 14px 14px no-repeat,
+    linear-gradient(var(--edge-dark), var(--edge-dark)) 0 50% / 16px 16px no-repeat;
+}
+body > header > p { font: 700 1.375rem/1.2 var(--font-ui); }
+body > header > p a { text-decoration: none; }
+main > h1 { margin-bottom: var(--space-2); font-size: 1.0625rem; }
+
+/* Menus, languages and pagination */
+body > :is(header, footer) nav ul, main > nav ul { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: 0; padding: 0; list-style: none; }
+/* Site title on its own line, languages on the right */
+body > header { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-2) var(--space-4); }
+body > header > p { flex: 1 0 100%; }
+body > :is(header, footer) nav li { display: flex; flex-wrap: wrap; gap: var(--space-1); }
+main > nav li + li { margin: 0; }
+body > :is(header, footer) nav a, main > nav a, main > section > p:last-child > a {
+  display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 24px;
+  padding: 2px var(--space-3) 3px; background: var(--surface); box-shadow: var(--bevel-raised); text-decoration: none;
+}
+nav a:active, main > section > p:last-child > a:active { box-shadow: var(--bevel-inset); }
+body > :is(header, footer) nav a[aria-current], main > nav a[aria-current] { background: var(--surface-inset); box-shadow: var(--bevel-inset); color: var(--maize-bright); }
+body > footer { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-4); font-size: .75rem; color: var(--text-soft); }
+body > footer p { margin: 0; }
+
+/* Lists of posts: sunken rows */
+main > article:not(:only-child), main > section > article { padding: var(--space-3); background: var(--surface-inset); box-shadow: var(--bevel-inset); }
+main > article:not(:only-child) + article, main > section > article + article { margin-top: 1px; }
+main > article:not(:only-child) > :is(h2, h3), main > section > article > h3 { font-size: .8125rem; }
+main article > p { margin: var(--space-1) 0 0; }
+main article > p:has(> time), article > header > p { font-size: .75rem; color: var(--text-soft); }
+main > section { margin-top: var(--space-5); }
+main > section > h2 { margin-bottom: var(--space-2); }
+main > section > p:last-child { margin: var(--space-3) 0 0; }
+main > nav { margin-top: var(--space-3); }
+
+/* A single post: a sunken reading area */
+main > article:only-child { padding: var(--space-4); background: var(--surface-inset); box-shadow: var(--bevel-inset); font-size: .875rem; line-height: 1.6; }
+main > article:only-child > * { max-width: 66ch; margin-block: 0; }
+main > article:only-child > :is(header, footer, pre, table, figure) { max-width: 100%; }
+main > article:only-child > * + * { margin-top: var(--space-4); }
+main > article:only-child > * + :is(h2, h3, h4, h5, h6) { margin-top: var(--space-5); }
+main > article:only-child > :is(h2, h3, h4, h5, h6) + * { margin-top: var(--space-2); }
+article > header { padding-bottom: var(--space-3); background: linear-gradient(var(--edge-dark) 50%, var(--edge-light) 50%) bottom / 100% 2px no-repeat; }
+article > header h1 { color: var(--text-bright); font-size: 1.75rem; line-height: 1.15; }
+article > header p { margin: var(--space-2) 0 0; }
+
+/* Text elements */
+main strong { color: var(--text-bright); }
+main ul { list-style: square; }
+main li::marker { color: var(--maize-bright); }
+main :is(ul, ol) { padding-left: 24px; }
+main li + li { margin-top: var(--space-1); }
+blockquote { margin-inline: 0; padding: var(--space-3) var(--space-4); background: var(--surface); box-shadow: var(--bevel-raised); color: var(--text-bright); }
+blockquote > * { margin-block: 0; }
+img { max-width: 100%; height: auto; padding: var(--space-1); background: var(--surface); box-shadow: var(--bevel-raised); vertical-align: top; }
+figure { margin-inline: 0; }
+figcaption { margin-top: var(--space-2); font-size: .75rem; color: var(--text-soft); }
+:is(code, kbd, samp) { font: 400 .8125rem/1.4 var(--font-mono); }
+:not(pre) > :is(code, kbd, samp) { padding: 1px 4px; background: var(--page); color: var(--maize-bright); }
+pre { padding: var(--space-3); background: var(--page); box-shadow: var(--bevel-inset); white-space: pre-wrap; overflow-wrap: anywhere; } /* wraps: no sideways scrolling */
+table { border-collapse: collapse; background: var(--page); box-shadow: var(--bevel-inset); font-size: .8125rem; }
+th { padding: 3px var(--space-3) 4px; background: var(--surface); box-shadow: var(--bevel-raised); color: var(--text-bright); font-weight: 400; text-align: left; }
+td { padding: 4px var(--space-3); vertical-align: top; }
+main, main > article:only-child { overflow-x: auto; } /* only for wide tables; other text still wraps */
+sup { font-size: .75rem; line-height: 0; }
+
+/* Colors of code */
+.chroma :is(.ln, .c, .ch, .cm, .c1, .cs, .cp, .cpf) { color: var(--text-dim); }
+.chroma .ln { margin-right: var(--space-3); -webkit-user-select: none; user-select: none; }
+.chroma :is(.k, .kc, .kd, .kn, .kp, .kr, .kt, .nt, .ow) { color: var(--maize-bright); }
+.chroma :is(.s, .sa, .sb, .sc, .dl, .sd, .s2, .se, .sh, .si, .sx, .sr, .s1, .ss, .gi) { color: var(--online-text); }
+.chroma :is(.m, .mb, .mf, .mh, .mi, .il, .mo, .no, .gd, .err) { color: var(--danger-text); }
+.chroma :is(.nf, .fm, .nc, .nb, .na) { color: var(--text-bright); }
+.chroma .hl { display: block; background: var(--selection-deep); }
+.chroma .hl, .chroma .hl * { color: var(--text-bright); }
+
+/* Table of contents, and tags at the end of a post */
+article > nav { padding: var(--space-3); background: var(--surface); box-shadow: var(--bevel-raised); }
+article > nav > h2 { font-size: .875rem; }
+article > nav ul { margin: var(--space-1) 0 0; }
+article > footer { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--space-2); font-size: .75rem; }
+article > footer > * { margin: 0; }
+article > footer ul { display: flex; flex-wrap: wrap; gap: var(--space-2); padding: 0; list-style-type: ""; }
+article > footer li + li { margin: 0; }
+article > footer li a { display: inline-block; min-height: 24px; padding: 2px var(--space-2); background: var(--surface); box-shadow: inset 0 0 0 1px var(--edge-light); color: var(--text); text-decoration: none; }
+
+@media (pointer: coarse) { body > :is(header, footer) nav a, main > nav a, article > footer li a { min-height: 44px; } }
+@media (max-width: 600px) { body { gap: var(--space-3); padding: var(--space-3) var(--space-2); } }
+/* Shadows disappear in Windows contrast themes, so draw real borders there */
+@media (forced-colors: active) {
+  body > :is(header, main, footer), main article, article > nav, body > :is(header, footer) nav a, main > nav a, pre, blockquote, table, th { border: 1px solid; }
+  nav a[aria-current] { border-width: 3px; }
+}
+/* On paper: dark text, no ground */
+@media print {
+  :root { color-scheme: light; --page: #fff; --surface: #fff; --surface-inset: #fff; --edge-light: #889180; --edge-dark: #889180; --text-bright: #000; --text: #000; --text-soft: #333; --text-dim: #555; --maize-bright: #000; --selection-deep: #fff; --online-text: #000; --danger-text: #000; }
+  body { display: block; max-width: none; padding: 0; }
+  nav, body > a:first-child, body > footer { display: none; }
+}

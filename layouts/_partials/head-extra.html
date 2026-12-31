@@ -1,0 +1,8 @@
+{{- /* The stylesheet of the theme, then assets/css/custom.css of your own site if it exists. */ -}}
+{{- range slice "css/steam-green.css" "css/custom.css" -}}
+  {{- with resources.Get . -}}
+    {{- with . | minify | fingerprint }}
+<link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
