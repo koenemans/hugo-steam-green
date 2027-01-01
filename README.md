@@ -2,9 +2,11 @@
 
 A Hugo theme for a personal blog in olive green windows from 2003: hard edges, compact text and a touch of yellow.
 
-![A post in the Steam Green theme: a header window with menu buttons, and a window with the text on a sunken dark green area](images/screenshot.png)
+![A post in the Steam Green theme: a header window with menu buttons, and a window with the text on a sunken dark green area](https://raw.githubusercontent.com/koenemans/hugo-steam-green/main/images/screenshot.png)
 
 It is a layer on top of [Apprehension](https://github.com/koenemans/apprehension), which provides the semantic HTML. Steam Green adds a stylesheet, two font files and colors for code. There is no JavaScript.
+
+It is a theme of its own because Apprehension has no styling at all, by design. Steam Green does not copy its templates: you install both, and improvements to Apprehension reach Steam Green too.
 
 See the [example site](https://koenemans.github.io/hugo-steam-green/).
 

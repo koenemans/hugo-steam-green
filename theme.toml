@@ -1,6 +1,13 @@
 name = 'Steam Green (2003)'
 license = 'MIT'
+licenselink = 'https://github.com/koenemans/hugo-steam-green/blob/main/LICENSE'
 description = 'A Hugo blog theme in olive green windows from 2003, built on Apprehension.'
-tags = ['blog', 'dark', 'retro', 'accessibility']
+homepage = 'https://github.com/koenemans/hugo-steam-green'
+demosite = 'https://koenemans.github.io/hugo-steam-green/'
+tags = ['accessibility', 'blog', 'dark', 'green', 'personal', 'retro']
 features = ['no javascript', 'syntax highlighting', 'responsive']
 min_version = '0.160.0'
+
+[author]
+  name = 'Koenraad'
+  homepage = 'https://koenra.ad'
